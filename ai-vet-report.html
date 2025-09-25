@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Veterinary Scribe Market Analysis</title>
+  <meta name="description" content="Understanding the barriers to AI adoption in veterinary practices through analysis of 312 closed-lost opportunities" />
+  <link rel="canonical" href="/ai-vet-report-static.html" />
+
+  <!-- Tailwind CSS CDN with project-matched config -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: ["class"],
+      theme: {
+        container: {
+          center: true,
+          padding: "2rem",
+          screens: { "2xl": "1400px" }
+        },
+        extend: {
+          colors: {
+            border: "hsl(var(--border))",
+            input: "hsl(var(--input))",
+            ring: "hsl(var(--ring))",
+            background: "hsl(var(--background))",
+            foreground: "hsl(var(--foreground))",
+            primary: {
+              DEFAULT: "hsl(var(--primary))",
+              foreground: "hsl(var(--primary-foreground))",
+            },
+            secondary: {
+              DEFAULT: "hsl(var(--secondary))",
+              foreground: "hsl(var(--secondary-foreground))",
+            },
+            envoy: {
+              blue: "hsl(var(--envoy-blue))",
+              dark: "hsl(var(--envoy-dark))",
+              light: "hsl(var(--envoy-light))",
+              accent: "hsl(var(--envoy-accent))",
+            },
+            destructive: {
+              DEFAULT: "hsl(var(--destructive))",
+              foreground: "hsl(var(--destructive-foreground))",
+            },
+            muted: {
+              DEFAULT: "hsl(var(--muted))",
+              foreground: "hsl(var(--muted-foreground))",
+            },
+            accent: {
+              DEFAULT: "hsl(var(--accent))",
+              foreground: "hsl(var(--accent-foreground))",
+            },
+            popover: {
+              DEFAULT: "hsl(var(--popover))",
+              foreground: "hsl(var(--popover-foreground))",
+            },
+            card: {
+              DEFAULT: "hsl(var(--card))",
+              foreground: "hsl(var(--card-foreground))",
+            },
+            sidebar: {
+              DEFAULT: "hsl(var(--sidebar-background))",
+              foreground: "hsl(var(--sidebar-foreground))",
+              primary: "hsl(var(--sidebar-primary))",
+              "primary-foreground": "hsl(var(--sidebar-primary-foreground))",
+              accent: "hsl(var(--sidebar-accent))",
+              "accent-foreground": "hsl(var(--sidebar-accent-foreground))",
+              border: "hsl(var(--sidebar-border))",
+              ring: "hsl(var(--sidebar-ring))",
+            },
+          },
+          boxShadow: {
+            soft: "var(--shadow-soft)",
+            medium: "var(--shadow-medium)",
+            large: "var(--shadow-large)",
+          },
+          borderRadius: {
+            lg: "var(--radius)",
+            md: "calc(var(--radius) - 2px)",
+            sm: "calc(var(--radius) - 4px)",
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Design tokens from src/index.css + minimal custom styles -->
+  <style>
+    :root {
+      --background: 0 0% 98%;
+      --foreground: 0 0% 9%;
+
+      --card: 0 0% 100%;
+      --card-foreground: 0 0% 9%;
+
+      --popover: 0 0% 100%;
+      --popover-foreground: 0 0% 9%;
+
+      --primary: 220 100% 50%;
+      --primary-foreground: 0 0% 100%;
+
+      --envoy-blue: 220 100% 50%;
+      --envoy-dark: 0 0% 9%;
+      --envoy-light: 0 0% 98%;
+      --envoy-accent: 280 100% 70%;
+
+      --shadow-soft: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+      --shadow-medium: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-large: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+      --secondary: 0 0% 96%;
+      --secondary-foreground: 0 0% 9%;
+
+      --muted: 0 0% 96%;
+      --muted-foreground: 0 0% 45%;
+
+      --accent: 220 100% 50%;
+      --accent-foreground: 0 0% 100%;
+
+      --destructive: 0 84% 60%;
+      --destructive-foreground: 0 0% 98%;
+
+      --border: 0 0% 90%;
+      --input: 0 0% 90%;
+      --ring: 220 100% 50%;
+
+      --radius: 0.5rem;
+
+      --sidebar-background: 0 0% 98%;
+      --sidebar-foreground: 240 5.3% 26.1%;
+      --sidebar-primary: 240 5.9% 10%;
+      --sidebar-primary-foreground: 0 0% 98%;
+      --sidebar-accent: 240 4.8% 95.9%;
+      --sidebar-accent-foreground: 240 5.9% 10%;
+      --sidebar-border: 220 13% 91%;
+      --sidebar-ring: 217.2 91.2% 59.8%;
+    }
+
+    .dark {
+      --background: 222.2 84% 4.9%;
+      --foreground: 210 40% 98%;
+
+      --card: 222.2 84% 4.9%;
+      --card-foreground: 210 40% 98%;
+
+      --popover: 222.2 84% 4.9%;
+      --popover-foreground: 210 40% 98%;
+
+      --primary: 210 40% 98%;
+      --primary-foreground: 222.2 47.4% 11.2%;
+
+      --secondary: 217.2 32.6% 17.5%;
+      --secondary-foreground: 210 40% 98%;
+
+      --muted: 217.2 32.6% 17.5%;
+      --muted-foreground: 215 20.2% 65.1%;
+
+      --accent: 217.2 32.6% 17.5%;
+      --accent-foreground: 210 40% 98%;
+
+      --destructive: 0 62.8% 30.6%;
+      --destructive-foreground: 210 40% 98%;
+
+      --border: 217.2 32.6% 17.5%;
+      --input: 217.2 32.6% 17.5%;
+      --ring: 212.7 26.8% 83.9%;
+
+      --sidebar-background: 240 5.9% 10%;
+      --sidebar-foreground: 240 4.8% 95.9%;
+      --sidebar-primary: 224.3 76.3% 48%;
+      --sidebar-primary-foreground: 0 0% 100%;
+      --sidebar-accent: 240 3.7% 15.9%;
+      --sidebar-accent-foreground: 240 4.8% 95.9%;
+      --sidebar-border: 240 3.7% 15.9%;
+      --sidebar-ring: 217.2 91.2% 59.8%;
+    }
+
+    /* Base */
+    *, *::before, *::after { border-color: hsl(var(--border)); }
+    body { background: hsl(var(--background)); color: hsl(var(--foreground)); }
+
+    /* Shadcn-like card helper (for places using the `card` class in this static file) */
+    .card { background: hsl(var(--card)); color: hsl(var(--card-foreground)); border: 1px solid hsl(var(--border)); border-radius: var(--radius); box-shadow: var(--shadow-soft); }
+
+    /* Circular progress helper */
+    .circular-progress { display: inline-flex; align-items: center; justify-content: center; position: relative; }
+    .circular-progress svg { transform: rotate(-90deg); }
+    .circular-progress circle { fill: transparent; stroke-linecap: round; transition: stroke-dashoffset 1s ease-out; }
+    .circular-progress .percentage { position: absolute; font-size: 1.5rem; font-weight: 700; }
+
+    /* Timeline visuals */
+    .timeline-line { position: absolute; left: 50%; top: 0; bottom: 0; width: 4px; background: linear-gradient(to bottom, #22c55e, #3b82f6, #eab308, #6b7280); border-radius: 9999px; transform: translateX(-50%); }
+    .timeline-node { width: 24px; height: 24px; border-radius: 50%; border: 4px solid hsl(var(--background)); position: relative; z-index: 10; }
+  </style>
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "AI Veterinary Scribe Market Analysis",
+    "description": "Understanding the barriers to AI adoption in veterinary practices through analysis of 312 closed-lost opportunities",
+    "datePublished": "2025-09-01",
+    "author": {"@type": "Organization", "name": "Envoy"}
+  }
+  </script>
+</head>
+<body>
+  <div class="min-h-screen bg-background">
+    <!-- Hero Section -->
+    <div class="py-20 px-4">
+      <div class="max-w-6xl mx-auto text-center">
+        <h1 class="text-4xl md:text-6xl font-bold mb-8">AI Veterinary Scribe Market Analysis</h1>
+        <p class="text-xl text-muted-foreground max-w-3xl mx-auto">
+          Understanding the barriers to AI adoption in veterinary practices through analysis of 312 closed-lost opportunities
+        </p>
+      </div>
+    </div>
+
+    <!-- Executive Summary -->
+    <div class="container mx-auto px-4 pt-8">
+      <div class="rounded-lg border bg-card text-card-foreground shadow-sm p-8 bg-background border-l-4 border-l-primary shadow-lg">
+        <div class="flex flex-col space-y-1.5 p-6 p-0 pb-8">
+          <h3 class="text-2xl font-semibold leading-none tracking-tight text-3xl mb-4">Executive Summary</h3>
+        </div>
+        <div class="p-6 pt-0 p-0 space-y-8">
+          <p class="text-lg text-muted-foreground leading-relaxed">
+            Analysis of 312 closed-lost opportunities reveals that AI veterinary scribe adoption is primarily hampered by pricing models that don't align with veterinary economics. While 89% of practices recognize the value proposition, current pricing exceeds acceptable thresholds by 2-3x for most clinics.
+          </p>
+
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+            <div class="card text-center p-6 border-2 hover:border-primary/50 transition-colors">
+              <div class="text-4xl font-bold text-destructive mb-3">32%</div>
+              <div class="text-sm text-muted-foreground">Lost to Pricing</div>
+            </div>
+            <div class="card text-center p-6 border-2 hover:border-primary/50 transition-colors">
+              <div class="text-4xl font-bold mb-3">$499</div>
+              <div class="text-sm text-muted-foreground">Avg Monthly Per Vet</div>
+            </div>
+            <div class="card text-center p-6 border-2 hover:border-primary/50 transition-colors">
+              <div class="text-4xl font-bold mb-3">6-8 wks</div>
+              <div class="text-sm text-muted-foreground">PIMS Integration Time</div>
+            </div>
+            <div class="card text-center p-6 border-2 hover:border-primary/50 transition-colors">
+              <div class="text-4xl font-bold mb-3">41%</div>
+              <div class="text-sm text-muted-foreground">Cite Integration Issues</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container mx-auto px-4 py-16 space-y-20">
+      <!-- Primary vs All Factors Comparison -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Primary Reasons - Circular Design -->
+        <div class="rounded-lg border bg-card text-card-foreground shadow-sm overflow-hidden shadow-lg">
+          <div class="flex flex-col space-y-1.5 p-6 text-center pb-6">
+            <h3 class="text-2xl font-semibold leading-none tracking-tight mb-3">Top Deal Breakers</h3>
+            <p class="text-muted-foreground">Single most important factors</p>
+          </div>
+          <div class="p-6 pt-0 p-8">
+            <div class="grid grid-cols-2 gap-8">
+              <div class="text-center space-y-4">
+                <div class="circular-progress">
+                  <svg width="100" height="100">
+                    <circle cx="50" cy="50" r="42" stroke="hsl(var(--muted))" stroke-width="8" fill="transparent" />
+                    <circle cx="50" cy="50" r="42" stroke="#ef4444" stroke-width="8" fill="transparent" stroke-dasharray="264" stroke-dashoffset="179" />
+                  </svg>
+                  <div class="percentage">32%</div>
+                </div>
+                <div class="text-sm font-medium leading-tight">Monthly subscription cost</div>
+              </div>
+              <div class="text-center space-y-4">
+                <div class="circular-progress">
+                  <svg width="100" height="100">
+                    <circle cx="50" cy="50" r="42" stroke="hsl(var(--muted))" stroke-width="8" fill="transparent" />
+                    <circle cx="50" cy="50" r="42" stroke="#f97316" stroke-width="8" fill="transparent" stroke-dasharray="264" stroke-dashoffset="232" />
+                  </svg>
+                  <div class="percentage">12%</div>
+                </div>
+                <div class="text-sm font-medium leading-tight">Concerns about accuracy</div>
+              </div>
+              <div class="text-center space-y-4">
+                <div class="circular-progress">
+                  <svg width="100" height="100">
+                    <circle cx="50" cy="50" r="42" stroke="hsl(var(--muted))" stroke-width="8" fill="transparent" />
+                    <circle cx="50" cy="50" r="42" stroke="#eab308" stroke-width="8" fill="transparent" stroke-dasharray="264" stroke-dashoffset="240" />
+                  </svg>
+                  <div class="percentage">9%</div>
+                </div>
+                <div class="text-sm font-medium leading-tight">Integration with current PIMS</div>
+              </div>
+              <div class="text-center space-y-4">
+                <div class="circular-progress">
+                  <svg width="100" height="100">
+                    <circle cx="50" cy="50" r="42" stroke="hsl(var(--muted))" stroke-width="8" fill="transparent" />
+                    <circle cx="50" cy="50" r="42" stroke="#22c55e" stroke-width="8" fill="transparent" stroke-dasharray="264" stroke-dashoffset="248" />
+                  </svg>
+                  <div class="percentage">6%</div>
+                </div>
+                <div class="text-sm font-medium leading-tight">Change management concerns</div>
+              </div>
+              <div class="text-center space-y-4">
+                <div class="circular-progress">
+                  <svg width="100" height="100">
+                    <circle cx="50" cy="50" r="42" stroke="hsl(var(--muted))" stroke-width="8" fill="transparent" />
+                    <circle cx="50" cy="50" r="42" stroke="#3b82f6" stroke-width="8" fill="transparent" stroke-dasharray="264" stroke-dashoffset="251" />
+                  </svg>
+                  <div class="percentage">5%</div>
+                </div>
+                <div class="text-sm font-medium leading-tight">Decided to wait and see</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- All Factors - Horizontal Bars -->
+        <div class="rounded-lg border bg-card text-card-foreground shadow-sm shadow-lg">
+          <div class="flex flex-col space-y-1.5 p-6 pb-6">
+            <h3 class="text-2xl font-semibold leading-none tracking-tight mb-3">Contributing Factors</h3>
+            <p class="text-muted-foreground">All reasons affecting decisions</p>
+          </div>
+          <div class="p-6 pt-0 space-y-6">
+            <div class="space-y-3">
+              <div class="flex justify-between items-center text-sm">
+                <span class="font-medium">Monthly subscription cost</span>
+                <span class="font-bold">87%</span>
+              </div>
+              <div class="h-3 bg-muted rounded-full overflow-hidden">
+                <div class="h-full bg-red-500 rounded-full transition-all duration-1000 ease-out" style="width: 87%"></div>
+              </div>
+            </div>
+            <div class="space-y-3">
+              <div class="flex justify-between items-center text-sm">
+                <span class="font-medium">Current process works &quot;well enough&quot;</span>
+                <span class="font-bold">54%</span>
+              </div>
+              <div class="h-3 bg-muted rounded-full overflow-hidden">
+                <div class="h-full bg-orange-500 rounded-full transition-all duration-1000 ease-out" style="width: 54%"></div>
+              </div>
+            </div>
+            <div class="space-y-3">
+              <div class="flex justify-between items-center text-sm">
+                <span class="font-medium">PIMS integration complexity</span>
+                <span class="font-bold">41%</span>
+              </div>
+              <div class="h-3 bg-muted rounded-full overflow-hidden">
+                <div class="h-full bg-orange-500 rounded-full transition-all duration-1000 ease-out" style="width: 41%"></div>
+              </div>
+            </div>
+            <div class="space-y-3">
+              <div class="flex justify-between items-center text-sm">
+                <span class="font-medium">Privacy/HIPAA concerns</span>
+                <span class="font-bold">38%</span>
+              </div>
+              <div class="h-3 bg-muted rounded-full overflow-hidden">
+                <div class="h-full bg-yellow-500 rounded-full transition-all duration-1000 ease-out" style="width: 38%"></div>
+              </div>
+            </div>
+            <div class="space-y-3">
+              <div class="flex justify-between items-center text-sm">
+                <span class="font-medium">Staff resistance to change</span>
+                <span class="font-bold">34%</span>
+              </div>
+              <div class="h-3 bg-muted rounded-full overflow-hidden">
+                <div class="h-full bg-yellow-500 rounded-full transition-all duration-1000 ease-out" style="width: 34%"></div>
+              </div>
+            </div>
+            <div class="space-y-3">
+              <div class="flex justify-between items-center text-sm">
+                <span class="font-medium">Concerns about accuracy</span>
+                <span class="font-bold">31%</span>
+              </div>
+              <div class="h-3 bg-muted rounded-full overflow-hidden">
+                <div class="h-full bg-yellow-500 rounded-full transition-all duration-1000 ease-out" style="width: 31%"></div>
+              </div>
+            </div>
+            <div class="space-y-3">
+              <div class="flex justify-between items-center text-sm">
+                <span class="font-medium">Prefer to wait for technology to mature</span>
+                <span class="font-bold">28%</span>
+              </div>
+              <div class="h-3 bg-muted rounded-full overflow-hidden">
+                <div class="h-full bg-blue-500 rounded-full transition-all duration-1000 ease-out" style="width: 28%"></div>
+              </div>
+            </div>
+            <div class="space-y-3">
+              <div class="flex justify-between items-center text-sm">
+                <span class="font-medium">No clear ROI demonstration</span>
+                <span class="font-bold">24%</span>
+              </div>
+              <div class="h-3 bg-muted rounded-full overflow-hidden">
+                <div class="h-full bg-blue-500 rounded-full transition-all duration-1000 ease-out" style="width: 24%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- The Pricing Problem -->
+      <div class="rounded-lg border bg-card text-card-foreground shadow-sm shadow-lg">
+        <div class="flex flex-col space-y-1.5 p-6 pb-8">
+          <h3 class="text-2xl font-semibold leading-none tracking-tight text-3xl mb-6">The Pricing Problem</h3>
+          <div class="bg-muted p-6 rounded-lg border-l-4 border-l-primary max-w-4xl">
+            <blockquote class="italic text-lg mb-3 leading-relaxed">
+              "The demo was impressive, but $499/month per vet is astronomical for us. That's $18,000 a year for our 3-vet practice. We could hire a part-time scribe for that. The AI needs to be priced like software, not like an employee."
+            </blockquote>
+            <cite class="text-sm text-muted-foreground">— Practice Owner, Mixed Animal Practice, Texas</cite>
+          </div>
+        </div>
+        <div class="p-6 pt-0 space-y-6">
+          <h3 class="text-xl font-semibold">Price Sensitivity Analysis</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse bg-card rounded-lg overflow-hidden shadow-sm">
+              <thead>
+                <tr class="bg-muted">
+                  <th class="text-left p-4 font-semibold border-b">Practice Size</th>
+                  <th class="text-left p-4 font-semibold border-b">Current AI Scribe Cost</th>
+                  <th class="text-left p-4 font-semibold border-b">Acceptable Price Point</th>
+                  <th class="text-left p-4 font-semibold border-b">Gap</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-b">
+                  <td class="p-4">Solo Practice</td>
+                  <td class="p-4">$499/month</td>
+                  <td class="p-4">$149-199/month</td>
+                  <td class="p-4 font-bold text-red-600">-66%</td>
+                </tr>
+                <tr class="border-b">
+                  <td class="p-4">2-3 Vet Practice</td>
+                  <td class="p-4">$998-1,497/month</td>
+                  <td class="p-4">$399-599/month</td>
+                  <td class="p-4 font-bold text-red-600">-60%</td>
+                </tr>
+                <tr class="border-b">
+                  <td class="p-4">Large Practice (4+ Vets)</td>
+                  <td class="p-4">$1,996+/month</td>
+                  <td class="p-4">$799-1,199/month</td>
+                  <td class="p-4 font-bold text-red-600">-55%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- PIMS Integration Complexity -->
+      <div class="rounded-lg border bg-card text-card-foreground shadow-sm shadow-lg">
+        <div class="flex flex-col space-y-1.5 p-6 p-0 pb-8">
+          <h3 class="text-2xl font-semibold leading-none tracking-tight text-3xl mb-6">PIMS Integration Complexity</h3>
+          <div class="bg-muted p-6 rounded-lg border-l-4 border-l-primary max-w-4xl">
+            <blockquote class="italic text-lg mb-3 leading-relaxed">
+              "We use [PIMS vendor] and they said integration would take 6-8 weeks and might require custom development. By the time we factor in implementation costs and potential downtime, plus the monthly fees, it just wasn't feasible. Maybe when it's more plug-and-play."
+            </blockquote>
+            <cite class="text-sm text-muted-foreground">— Hospital Administrator, Emergency & Specialty Center, California</cite>
+          </div>
+        </div>
+        <div class="p-6 pt-0 space-y-6">
+          <h3 class="text-xl font-semibold">Integration Challenges by PIMS</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse bg-card rounded-lg overflow-hidden shadow-sm">
+              <thead>
+                <tr class="bg-muted">
+                  <th class="text-left p-4 font-semibold border-b">PIMS Platform</th>
+                  <th class="text-left p-4 font-semibold border-b">Market Share</th>
+                  <th class="text-left p-4 font-semibold border-b">Integration Status</th>
+                  <th class="text-left p-4 font-semibold border-b">Timeline</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-b">
+                  <td class="p-4 font-semibold">ezyVet</td>
+                  <td class="p-4">18%</td>
+                  <td class="p-4">API Available</td>
+                  <td class="p-4">4-6 weeks</td>
+                </tr>
+                <tr class="border-b">
+                  <td class="p-4 font-semibold">Cornerstone</td>
+                  <td class="p-4">16%</td>
+                  <td class="p-4">Custom Development</td>
+                  <td class="p-4">8-12 weeks</td>
+                </tr>
+                <tr class="border-b">
+                  <td class="p-4 font-semibold">AVImark</td>
+                  <td class="p-4">14%</td>
+                  <td class="p-4">Limited Integration</td>
+                  <td class="p-4">6-8 weeks</td>
+                </tr>
+                <tr class="border-b">
+                  <td class="p-4 font-semibold">IDEXX Neo</td>
+                  <td class="p-4">12%</td>
+                  <td class="p-4">Partnership Required</td>
+                  <td class="p-4">10+ weeks</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Staff Concerns - Card Grid -->
+      <div class="rounded-lg border bg-card text-card-foreground shadow-sm shadow-lg">
+        <div class="flex flex-col space-y-1.5 p-6 text-center pb-8">
+          <h3 class="text-2xl font-semibold leading-none tracking-tight text-3xl mb-6">Change Management & Staff Concerns</h3>
+          <div class="bg-muted p-6 rounded-lg border-l-4 border-l-primary max-w-4xl mx-auto">
+            <blockquote class="italic text-lg mb-3 leading-relaxed">
+              "Our older vets were worried about the technology, and our younger vets thought it would make them lazy. The techs were concerned it might eliminate jobs. We couldn't get buy-in from anyone."
+            </blockquote>
+            <cite class="text-sm text-muted-foreground">— Practice Manager, Multi-Location Group, Florida</cite>
+          </div>
+        </div>
+        <div class="p-6 pt-0 space-y-8">
+          <h3 class="text-xl font-semibold">Staff Concerns by Role</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="rounded-lg border bg-card text-card-foreground shadow-sm border-2 hover:border-primary/50 transition-all duration-300 hover:shadow-lg">
+              <div class="p-6 text-center">
+                <div class="text-4xl mb-4">👩‍⚕️</div>
+                <h3 class="font-bold mb-3">Senior Veterinarians</h3>
+                <p class="text-sm text-muted-foreground leading-relaxed">Technology intimidation, workflow disruption, learning curve</p>
+              </div>
+            </div>
+            <div class="rounded-lg border bg-card text-card-foreground shadow-sm border-2 hover:border-primary/50 transition-all duration-300 hover:shadow-lg">
+              <div class="p-6 text-center">
+                <div class="text-4xl mb-4">🎓</div>
+                <h3 class="font-bold mb-3">New Graduates</h3>
+                <p class="text-sm text-muted-foreground leading-relaxed">Skill atrophy, reduced medical writing competency</p>
+              </div>
+            </div>
+            <div class="rounded-lg border bg-card text-card-foreground shadow-sm border-2 hover:border-primary/50 transition-all duration-300 hover:shadow-lg">
+              <div class="p-6 text-center">
+                <div class="text-4xl mb-4">👨‍⚕️</div>
+                <h3 class="font-bold mb-3">Veterinary Technicians</h3>
+                <p class="text-sm text-muted-foreground leading-relaxed">Job security, role changes, additional responsibilities</p>
+              </div>
+            </div>
+            <div class="rounded-lg border bg-card text-card-foreground shadow-sm border-2 hover:border-primary/50 transition-all duration-300 hover:shadow-lg">
+              <div class="p-6 text-center">
+                <div class="text-4xl mb-4">📊</div>
+                <h3 class="font-bold mb-3">Practice Managers</h3>
+                <p class="text-sm text-muted-foreground leading-relaxed">Implementation complexity, ROI uncertainty, support burden</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Accuracy Concerns - Priority Matrix -->
+      <div class="rounded-lg border bg-card text-card-foreground shadow-sm shadow-lg">
+        <div class="flex flex-col space-y-1.5 p-6 text-center pb-8">
+          <h3 class="text-2xl font-semibold leading-none tracking-tight text-3xl mb-6">Medical Accuracy & Trust Issues</h3>
+          <div class="bg-muted p-6 rounded-lg border-l-4 border-l-primary max-w-4xl mx-auto">
+            <blockquote class="italic text-lg mb-3 leading-relaxed">
+              "The demo showed a routine wellness exam. When we asked about complex cases - multimodal anesthesia protocols, exotic species, or emergency presentations - they couldn't guarantee accuracy. We can't risk medical errors in records."
+            </blockquote>
+            <cite class="text-sm text-muted-foreground">— Chief of Staff, Specialty Referral Hospital, New York</cite>
+          </div>
+        </div>
+        <div class="p-6 pt-0 space-y-8">
+          <h3 class="text-xl font-semibold">Specific Accuracy Concerns</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="p-6 rounded-lg border-2 border-red-200 bg-red-50 dark:bg-red-950/20">
+              <div class="flex items-start gap-4">
+                <div class="w-3 h-3 rounded-full mt-2 bg-red-500"></div>
+                <div>
+                  <h4 class="font-bold mb-2">Drug Names & Dosages</h4>
+                  <p class="text-sm text-muted-foreground leading-relaxed">Critical for medical records and liability</p>
+                </div>
+              </div>
+            </div>
+            <div class="p-6 rounded-lg border-2 border-yellow-200 bg-yellow-50 dark:bg-yellow-950/20">
+              <div class="flex items-start gap-4">
+                <div class="w-3 h-3 rounded-full mt-2 bg-yellow-500"></div>
+                <div>
+                  <h4 class="font-bold mb-2">Breed-Specific Terms</h4>
+                  <p class="text-sm text-muted-foreground leading-relaxed">Important for genetic conditions and predispositions</p>
+                </div>
+              </div>
+            </div>
+            <div class="p-6 rounded-lg border-2 border-red-200 bg-red-50 dark:bg-red-950/20">
+              <div class="flex items-start gap-4">
+                <div class="w-3 h-3 rounded-full mt-2 bg-red-500"></div>
+                <div>
+                  <h4 class="font-bold mb-2">Diagnostic Interpretations</h4>
+                  <p class="text-sm text-muted-foreground leading-relaxed">Nuanced findings requiring precise documentation</p>
+                </div>
+              </div>
+            </div>
+            <div class="p-6 rounded-lg border-2 border-yellow-200 bg-yellow-50 dark:bg-yellow-950/20">
+              <div class="flex items-start gap-4">
+                <div class="w-3 h-3 rounded-full mt-2 bg-yellow-500"></div>
+                <div>
+                  <h4 class="font-bold mb-2">Client Communications</h4>
+                  <p class="text-sm text-muted-foreground leading-relaxed">Tone and clarity for follow-up care instructions</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Competitive Alternatives - Comparison Cards -->
+      <div class="rounded-lg border bg-card text-card-foreground shadow-sm">
+        <div class="text-center p-6">
+          <h3 class="text-3xl mb-4 font-bold">Competitive Alternatives</h3>
+        </div>
+        <div class="p-6">
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse bg-card rounded-lg overflow-hidden">
+              <thead>
+                <tr class="bg-muted">
+                  <th class="text-left p-4 font-semibold border-b">Alternative Solution</th>
+                  <th class="text-left p-4 font-semibold border-b">Cost</th>
+                  <th class="text-left p-4 font-semibold border-b">Pros</th>
+                  <th class="text-left p-4 font-semibold border-b">Cons</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-b">
+                  <td class="p-4 font-semibold">Human Scribes</td>
+                  <td class="p-4">$15-20/hour</td>
+                  <td class="p-4">100% accuracy, personal touch</td>
+                  <td class="p-4">Scheduling, training, turnover</td>
+                </tr>
+                <tr class="border-b">
+                  <td class="p-4 font-semibold">Templates/Shortcuts</td>
+                  <td class="p-4">$0 (built-in)</td>
+                  <td class="p-4">Free, customizable</td>
+                  <td class="p-4">Still time-consuming</td>
+                </tr>
+                <tr class="border-b">
+                  <td class="p-4 font-semibold">Dictation Software</td>
+                  <td class="p-4">$99-299/year</td>
+                  <td class="p-4">Affordable, improving</td>
+                  <td class="p-4">Requires editing, training</td>
+                </tr>
+                <tr class="border-b">
+                  <td class="p-4 font-semibold">Status Quo</td>
+                  <td class="p-4">$0</td>
+                  <td class="p-4">No change required</td>
+                  <td class="p-4">Vet burnout, overtime</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROI Reality Check -->
+      <div class="rounded-lg border bg-card text-card-foreground shadow-sm">
+        <div class="p-6">
+          <h3 class="text-3xl font-bold">ROI Reality Check</h3>
+        </div>
+        <div class="p-6">
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse bg-card rounded-lg overflow-hidden">
+              <thead>
+                <tr class="bg-muted">
+                  <th class="text-left p-4 font-semibold border-b">Metric</th>
+                  <th class="text-left p-4 font-semibold border-b">AI Scribe Promise</th>
+                  <th class="text-left p-4 font-semibold border-b">Practice Reality</th>
+                  <th class="text-left p-4 font-semibold border-b">Gap</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-b">
+                  <td class="p-4">Time saved per day</td>
+                  <td class="p-4">60-90 minutes</td>
+                  <td class="p-4">30-45 minutes</td>
+                  <td class="p-4 font-bold text-red-600">-50%</td>
+                </tr>
+                <tr class="border-b">
+                  <td class="p-4">Additional appointments</td>
+                  <td class="p-4">2-3 per day</td>
+                  <td class="p-4">1-2 per day</td>
+                  <td class="p-4 font-bold text-red-600">-40%</td>
+                </tr>
+                <tr class="border-b">
+                  <td class="p-4">Revenue increase</td>
+                  <td class="p-4">$3,000-4,000/mo</td>
+                  <td class="p-4">$1,500-2,000/mo</td>
+                  <td class="p-4 font-bold text-red-600">-50%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Market Readiness & Timing -->
+      <div class="rounded-lg border bg-card text-card-foreground shadow-sm">
+        <div class="flex flex-col space-y-1.5 p-6 text-center">
+          <h3 class="text-2xl font-semibold leading-none tracking-tight text-3xl mb-4">Market Readiness & Timing</h3>
+          <div class="bg-muted p-6 rounded-lg border-l-4 border-l-primary max-w-4xl mx-auto">
+            <blockquote class="italic text-lg mb-3">
+              "We're interested, but we're going to wait. Let other practices be the guinea pigs. Once the technology matures, prices drop, and integrations are seamless, we'll reconsider. Maybe in 18-24 months."
+            </blockquote>
+            <cite class="text-sm text-muted-foreground">— Owner, Progressive Mixed Practice, Colorado</cite>
+          </div>
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-semibold mb-4">Adoption Timeline Expectations</h3>
+          <div class="relative">
+            <!-- Timeline Line -->
+            <div class="absolute left-1/2 top-0 bottom-0 w-1 bg-gradient-to-b from-green-500 via-blue-500 via-yellow-500 to-gray-500 rounded-full transform -translate-x-1/2"></div>
+
+            <div class="space-y-12">
+              <div class="flex items-center gap-8">
+                <div class="flex-1 text-right">
+                  <div class="rounded-lg border bg-card text-card-foreground shadow-sm inline-block border-2 hover:shadow-lg transition-all duration-300">
+                    <div class="p-6">
+                      <div class="flex items-center gap-3 mb-2">
+                        <div class="w-4 h-4 rounded-full bg-green-500"></div>
+                        <h3 class="font-bold text-lg">Early Adopters</h3>
+                      </div>
+                      <div class="text-sm text-muted-foreground mb-2">Now</div>
+                      <p class="text-sm mb-3">Tech-forward practices, specialty hospitals</p>
+                      <div class="text-2xl font-bold text-primary">5-8%</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Timeline Node -->
+                <div class="relative z-10">
+                  <div class="w-6 h-6 rounded-full border-4 border-background bg-green-500"></div>
+                </div>
+
+                <div class="flex-1"></div>
+              </div>
+
+              <div class="flex items-center gap-8 flex-row-reverse">
+                <div class="flex-1 text-left">
+                  <div class="rounded-lg border bg-card text-card-foreground shadow-sm inline-block border-2 hover:shadow-lg transition-all duration-300">
+                    <div class="p-6">
+                      <div class="flex items-center gap-3 mb-2">
+                        <div class="w-4 h-4 rounded-full bg-blue-500"></div>
+                        <h3 class="font-bold text-lg">Early Majority</h3>
+                      </div>
+                      <div class="text-sm text-muted-foreground mb-2">6-12 months</div>
+                      <p class="text-sm mb-3">Cost-conscious practices with clear ROI</p>
+                      <div class="text-2xl font-bold text-primary">15-20%</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Timeline Node -->
+                <div class="relative z-10">
+                  <div class="w-6 h-6 rounded-full border-4 border-background bg-blue-500"></div>
+                </div>
+
+                <div class="flex-1"></div>
+              </div>
+
+              <div class="flex items-center gap-8">
+                <div class="flex-1 text-right">
+                  <div class="rounded-lg border bg-card text-card-foreground shadow-sm inline-block border-2 hover:shadow-lg transition-all duration-300">
+                    <div class="p-6">
+                      <div class="flex items-center gap-3 mb-2">
+                        <div class="w-4 h-4 rounded-full bg-yellow-500"></div>
+                        <h3 class="font-bold text-lg">Late Majority</h3>
+                      </div>
+                      <div class="text-sm text-muted-foreground mb-2">12-24 months</div>
+                      <p class="text-sm mb-3">Traditional practices after proven success</p>
+                      <div class="text-2xl font-bold text-primary">25-30%</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Timeline Node -->
+                <div class="relative z-10">
+                  <div class="w-6 h-6 rounded-full border-4 border-background bg-yellow-500"></div>
+                </div>
+
+                <div class="flex-1"></div>
+              </div>
+
+              <div class="flex items-center gap-8 flex-row-reverse">
+                <div class="flex-1 text-left">
+                  <div class="rounded-lg border bg-card text-card-foreground shadow-sm inline-block border-2 hover:shadow-lg transition-all duration-300">
+                    <div class="p-6">
+                      <div class="flex items-center gap-3 mb-2">
+                        <div class="w-4 h-4 rounded-full bg-gray-500"></div>
+                        <h3 class="font-bold text-lg">Laggards</h3>
+                      </div>
+                      <div class="text-sm text-muted-foreground mb-2">24+ months</div>
+                      <p class="text-sm mb-3">Highly conservative practices</p>
+                      <div class="text-2xl font-bold text-primary">10-15%</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Timeline Node -->
+                <div class="relative z-10">
+                  <div class="w-6 h-6 rounded-full border-4 border-background bg-gray-500"></div>
+                </div>
+
+                <div class="flex-1"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Market Evolution & Future State -->
+      <div class="rounded-lg border bg-card text-card-foreground shadow-sm shadow-lg">
+        <div class="flex flex-col space-y-1.5 p-6 p-0 pb-8">
+          <h3 class="text-2xl font-semibold leading-none tracking-tight text-3xl mb-6">Market Evolution & Future State</h3>
+        </div>
+        <div class="p-6 pt-0 space-y-8">
+          <h3 class="text-xl font-semibold">What Practices Are Waiting For</h3>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+            <div class="rounded-lg border bg-card text-card-foreground shadow-sm border-2 border-primary/20 hover:border-primary/40 transition-colors p-6">
+              <div class="flex items-start gap-4">
+                <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+                  <span class="text-primary font-bold">$</span>
+                </div>
+                <div class="flex-1">
+                  <h4 class="font-bold mb-2 text-primary">Price Point</h4>
+                  <p class="text-sm text-muted-foreground">$150-250/month per practice or $99/month per vet</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-lg border bg-card text-card-foreground shadow-sm border-2 border-primary/20 hover:border-primary/40 transition-colors p-6">
+              <div class="flex items-start gap-4">
+                <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+                  <span class="text-primary font-bold">🔗</span>
+                </div>
+                <div class="flex-1">
+                  <h4 class="font-bold mb-2 text-primary">Integration</h4>
+                  <p class="text-sm text-muted-foreground">One-click setup with major PIMS platforms</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-lg border bg-card text-card-foreground shadow-sm border-2 border-primary/20 hover:border-primary/40 transition-colors p-6">
+              <div class="flex items-start gap-4">
+                <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+                  <span class="text-primary font-bold">✓</span>
+                </div>
+                <div class="flex-1">
+                  <h4 class="font-bold mb-2 text-primary">Accuracy</h4>
+                  <p class="text-sm text-muted-foreground">99%+ on medical terminology and drug names</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-lg border bg-card text-card-foreground shadow-sm border-2 border-primary/20 hover:border-primary/40 transition-colors p-6">
+              <div class="flex items-start gap-4">
+                <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+                  <span class="text-primary font-bold">⚙️</span>
+                </div>
+                <div class="flex-1">
+                  <h4 class="font-bold mb-2 text-primary">Flexibility</h4>
+                  <p class="text-sm text-muted-foreground">Ability to customize templates and output formats</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-lg border bg-card text-card-foreground shadow-sm border-2 border-primary/20 hover:border-primary/40 transition-colors p-6 md:col-span-2 lg:col-span-1">
+              <div class="flex items-start gap-4">
+                <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+                  <span class="text-primary font-bold">📊</span>
+                </div>
+                <div class="flex-1">
+                  <h4 class="font-bold mb-2 text-primary">Evidence</h4>
+                  <p class="text-sm text-muted-foreground">Published studies showing ROI and outcome improvements</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-muted p-8 rounded-lg border-l-4 border-l-primary">
+            <blockquote class="italic text-lg mb-4 leading-relaxed">
+              "In two years, AI scribing will be table stakes - like digital radiography. But right now, it's like buying the first generation iPhone. We'll wait for version 3.0."
+            </blockquote>
+            <cite class="text-sm text-muted-foreground">— Managing Partner, Progressive Practice Group, Washington</cite>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Takeaways -->
+      <div class="rounded-lg border bg-card text-card-foreground shadow-sm shadow-lg">
+        <div class="flex flex-col space-y-1.5 p-6 text-center pb-8">
+          <h3 class="text-2xl font-semibold leading-none tracking-tight text-3xl mb-4">Key Takeaways</h3>
+          <p class="text-muted-foreground">Critical insights from the analysis</p>
+        </div>
+        <div class="p-6 pt-0 space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+            <div class="rounded-lg border bg-card text-card-foreground shadow-sm border-l-4 border-l-red-500 bg-red-50/50 dark:bg-red-950/10 p-6">
+              <div class="flex items-start gap-4">
+                <div class="w-8 h-8 bg-red-500 text-white rounded-full flex items-center justify-center font-bold text-sm">1</div>
+                <div class="flex-1">
+                  <p class="text-base leading-relaxed">Current pricing models are misaligned with veterinary economics by <span class="font-bold text-red-600">50-66%</span></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-lg border bg-card text-card-foreground shadow-sm border-l-4 border-l-orange-500 bg-orange-50/50 dark:bg-orange-950/10 p-6">
+              <div class="flex items-start gap-4">
+                <div class="w-8 h-8 bg-orange-500 text-white rounded-full flex items-center justify-center font-bold text-sm">2</div>
+                <div class="flex-1">
+                  <p class="text-base leading-relaxed">PIMS integration complexity is a major adoption barrier for <span class="font-bold text-orange-600">41%</span> of practices</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-lg border bg-card text-card-foreground shadow-sm border-l-4 border-l-blue-500 bg-blue-50/50 dark:bg-blue-950/10 p-6">
+              <div class="flex items-start gap-4">
+                <div class="w-8 h-8 bg-blue-500 text-white rounded-full flex items-center justify-center font-bold text-sm">3</div>
+                <div class="flex-1">
+                  <p class="text-base leading-relaxed">The market is in early adopter phase (<span class="font-bold text-blue-600">5-8%</span>) with mainstream adoption <span class="font-bold text-blue-600">2-3 years</span> away</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="rounded-lg border bg-card text-card-foreground shadow-sm border-l-4 border-l-purple-500 bg-purple-50/50 dark:bg-purple-950/10 p-6">
+              <div class="flex items-start gap-4">
+                <div class="w-8 h-8 bg-purple-500 text-white rounded-full flex items-center justify-center font-bold text-sm">4</div>
+                <div class="flex-1">
+                  <p class="text-base leading-relaxed">ROI calculations are overly optimistic and don't reflect <span class="font-bold text-purple-600">practice realities</span></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-lg border bg-card text-card-foreground shadow-sm border-l-4 border-l-green-500 bg-green-50/50 dark:bg-green-950/10 p-6">
+              <div class="flex items-start gap-4">
+                <div class="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center font-bold text-sm">5</div>
+                <div class="flex-1">
+                  <p class="text-base leading-relaxed">Success requires solving the <span class="font-bold text-green-600">pricing, integration, and trust challenges simultaneously</span></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-16 pt-8 border-t text-center text-muted-foreground text-sm">
+      <div class="max-w-6xl mx-auto px-4 pb-8">
+        <p>AI Veterinary Scribe Market Analysis - September 2025</p>
+        <p>Proprietary and Confidential</p>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
